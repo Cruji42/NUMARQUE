@@ -58,7 +58,7 @@
                                     <nz-list-item>
                                         <a (click)="onNotificationClick(item)">
                                             <div class="d-flex">
-                                                <nz-avatar [nzIcon]="item.icon" [ngClass]="item.color"></nz-avatar>
+                                                <nz-avatar nzShape="square" [nzIcon]="item.icon" [ngClass]="item.color" class="notification-avatar"></nz-avatar>
                                                 <div class="m-l-15">
                                                     <p class="m-b-0 text-dark font-weight-semibold">{{item.title}}</p>
                                                     <p class="m-b-0"><small>{{item.time}}</small></p>
