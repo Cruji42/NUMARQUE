@@ -114,13 +114,19 @@ export class HeaderComponent {
 
                 this.notificationList = list
                     .map((item: any) => {
-                        const type = String(item?.type ?? item?.notification_type ?? '').toUpperCase();
                         const isRead = Boolean(item?.is_read ?? item?.read ?? false);
 
+                        // El backend antepone el tipo al mensaje: "[FILE_UPLOADED] Nuevo material..."
                         const rawMessage = String(item?.message ?? item?.title ?? 'Notificación');
+                        const prefixMatch = rawMessage.match(/^\s*\[([A-Z_]+)\]\s*/);
+                        const type = String(
+                            item?.type ?? item?.notification_type ?? prefixMatch?.[1] ?? ''
+                        ).toUpperCase();
+                        const cleanMessage = prefixMatch ? rawMessage.slice(prefixMatch[0].length) : rawMessage;
                         return {
                             id: item?.id,
-                            title: item?.title ?? item?.message ?? 'Notificación',
+                            type,
+                            title: cleanMessage || 'Notificación',
                             rawMessage,
                             time: this.getRelativeTime(item?.created_at ?? item?.timestamp),
                             icon: this.getNotificationIcon(type),
@@ -205,14 +211,19 @@ export class HeaderComponent {
         });
     }
 
+    private static readonly NOTIFICATION_STYLES: Record<string, { icon: string; color: string }> = {
+        FILE_UPLOADED: { icon: 'file-add', color: 'ant-avatar-gold' },
+        USER_REGISTERED: { icon: 'user-add', color: 'ant-avatar-cyan' },
+        USER_ROLE_CHANGED: { icon: 'safety-certificate', color: 'ant-avatar-purple' },
+        USER_STATUS_CHANGED: { icon: 'user-switch', color: 'ant-avatar-geekblue' },
+        PASSWORD_RESET_REQUESTED: { icon: 'key', color: 'ant-avatar-orange' },
+        CONTENT_SHARED: { icon: 'share-alt', color: 'ant-avatar-blue' },
+        CONTENT_DELETED: { icon: 'delete', color: 'ant-avatar-volcano' },
+        SYSTEM_ALERT: { icon: 'alert', color: 'ant-avatar-red' },
+    };
+
     private getNotificationIcon(type: string): string {
-        if (type.includes('MESSAGE')) return 'mail';
-        if (type.includes('USER') || type.includes('REGISTER')) return 'user';
-        if (type.includes('ALERT') || type.includes('ERROR') || type.includes('WARNING')) return 'warning';
-        if (type.includes('UPLOAD')) return 'upload';
-        if (type.includes('DOWNLOAD')) return 'download';
-        if (type.includes('SHARE')) return 'share-alt';
-        return 'notification';
+        return HeaderComponent.NOTIFICATION_STYLES[type]?.icon ?? 'notification';
     }
 
     private getNotificationRoute(
@@ -252,13 +263,7 @@ return '/users';
     }
 
     private getNotificationColor(type: string): string {
-        if (type.includes('MESSAGE')) return 'ant-avatar-blue';
-        if (type.includes('USER') || type.includes('REGISTER')) return 'ant-avatar-cyan';
-        if (type.includes('ALERT') || type.includes('ERROR') || type.includes('WARNING')) return 'ant-avatar-red';
-        if (type.includes('UPLOAD')) return 'ant-avatar-gold';
-        if (type.includes('DOWNLOAD')) return 'ant-avatar-purple';
-        if (type.includes('SHARE')) return 'ant-avatar-blue';
-        return 'ant-avatar-blue';
+        return HeaderComponent.NOTIFICATION_STYLES[type]?.color ?? 'ant-avatar-blue';
     }
 
     private getRelativeTime(value: any): string {

@@ -181,6 +181,10 @@
 
 .pop-notification {
     width: 350px;
+
+    .notification-avatar {
+        flex-shrink: 0;
+    }
 }
 
 .is-folded {
