@@ -58,7 +58,7 @@
                 <ul class="list-inline m-b-0">
                     <li class="list-inline-item">
            
-                            <a class="text-dark" nz-tooltip nzTooltipPlacement="bottom" nzTooltipTitle="Agregar archivo"
+                            <a class="text-dark" *ngIf="isAdmin" nz-tooltip nzTooltipPlacement="bottom" nzTooltipTitle="Agregar archivo"
                                 (click)="openUploadModal()">
                                 <i nz-icon nzType="file-add" theme="outline"></i>
                             </a>
@@ -159,7 +159,7 @@
                                 <i nz-icon nzType="user-add" theme="outline"></i>
                                 <span class="m-l-5">Compartir</span>
                             </li>
-                            <li nz-menu-item>
+                            <li nz-menu-item *ngIf="isAdmin">
                                 <i nz-icon nzType="edit" theme="outline"></i>
                                 <span class="m-l-5">Renombrar</span>
                             </li>
@@ -173,7 +173,7 @@
                                 <span class="m-l-5">Descargar</span>
                             </li>
                             <li nz-menu-divider></li>
-                            <li nz-menu-item>
+                            <li nz-menu-item *ngIf="isAdmin">
                                 <i nz-icon nzType="delete" theme="outline"></i>
                                 <span class="m-l-5">Eliminar</span>
                             </li>

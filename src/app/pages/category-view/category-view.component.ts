@@ -148,6 +148,11 @@ export class CategoryViewComponent implements OnInit, OnDestroy {
     private readonly ROLE_HEAD_COMERCIAL = 2;
     private readonly ROLE_PROVEEDOR = 3;
 
+    /** Subir, editar, renombrar, mover y eliminar contenido es solo para Admin (lo valida también el backend). */
+    get isAdmin(): boolean {
+        return Number(this.userData?.role_id) === this.ROLE_ADMIN;
+    }
+
     activeEntityTrail: string[] = [];
 
     categoryCards: CategoryCard[] = [];
@@ -1251,6 +1256,8 @@ export class CategoryViewComponent implements OnInit, OnDestroy {
     }
 
     contextMenu(event: MouseEvent, menu: NzDropdownMenuComponent, item: FileItem | FolderItem, type: 'file' | 'folder'): void {
+        // Para no Admin una carpeta no tiene acciones disponibles: no se abre un menú vacío.
+        if (!this.isAdmin && type === 'folder') return;
         event.preventDefault();
         event.stopPropagation();
         this.selectedContextItem = item;
