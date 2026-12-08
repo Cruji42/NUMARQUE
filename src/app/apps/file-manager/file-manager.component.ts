@@ -29,6 +29,9 @@ export class FileManagerComponent {
     file!: File;
     catBrands: any[] = [];
 
+    /** Subir, renombrar y eliminar es solo para Admin (lo valida también el backend). */
+    isAdmin = false;
+
     modalRef!: NzModalRef;
 
 
@@ -72,6 +75,10 @@ export class FileManagerComponent {
     ngOnInit(): void {
         this.getDirs()
         this.getBrandData();
+        this.serviceUser.getUser().subscribe({
+            next: (user: any) => { this.isAdmin = Number(user?.role_id) === 1; },
+            error: () => { this.isAdmin = false; }
+        });
 
         this.uploadForm = this.fb.group({
 

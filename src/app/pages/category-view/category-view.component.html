@@ -29,7 +29,7 @@
         (click)="fileViewMode = 'list'">
         <i nz-icon nzType="unordered-list"></i>
       </button>
-      <button class="view-btn"
+      <button class="view-btn" *ngIf="isAdmin"
         nz-tooltip [nzTooltipTitle]="'CATEGORY_VIEW.TOOLBAR.TOOLTIP_ADD' | translate | async"
         (click)="addNewMaterial()">
         <i nz-icon nzType="plus"></i>
@@ -229,7 +229,7 @@
       <button class="btn-share" (click)="openFilePreview(selectedFile)">
         <i nz-icon nzType="eye"></i> {{ 'CATEGORY_VIEW.PREVIEW.BTN_PREVIEW' | translate | async }}
       </button>
-      <button class="btn-share" (click)="openEditContent(selectedFile)">
+      <button class="btn-share" *ngIf="isAdmin" (click)="openEditContent(selectedFile)">
         <i nz-icon nzType="edit"></i> {{ 'CATEGORY_VIEW.PREVIEW.BTN_EDIT' | translate | async }}
       </button>
       <div class="fav-link" (click)="toggleFileFav(selectedFile)">
@@ -443,15 +443,16 @@
       <i nz-icon nzType="download"></i>
       {{ 'CATEGORY_VIEW.CONTEXT_MENU.DOWNLOAD' | translate | async }}
     </li>
-    <li nz-menu-item (click)="contextRename()">
+    <!-- Renombrar, mover y eliminar: solo Admin (el backend los rechaza para otros roles) -->
+    <li nz-menu-item *ngIf="isAdmin" (click)="contextRename()">
       <i nz-icon nzType="edit"></i>
       {{ 'CATEGORY_VIEW.CONTEXT_MENU.RENAME' | translate | async }}
     </li>
-    <li nz-menu-item (click)="contextMove()">
+    <li nz-menu-item *ngIf="isAdmin" (click)="contextMove()">
       <i nz-icon nzType="drag"></i>
       {{ 'CATEGORY_VIEW.CONTEXT_MENU.MOVE' | translate | async }}
     </li>
-    <li nz-menu-item nzDanger (click)="contextDelete()">
+    <li nz-menu-item nzDanger *ngIf="isAdmin" (click)="contextDelete()">
       <i nz-icon nzType="delete"></i>
       {{ 'CATEGORY_VIEW.CONTEXT_MENU.DELETE' | translate | async }}
     </li>
